@@ -1,0 +1,303 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #ffffff;
+  --bg2: #f5f5f3;
+  --text: #1a1a18;
+  --text2: #6b6b66;
+  --border: rgba(0,0,0,0.15);
+  --purple: #534AB7;
+  --purple-dark: #3C3489;
+  --purple-light: #EEEDFE;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1a;
+    --bg2: #252523;
+    --text: #e8e6de;
+    --text2: #9c9a92;
+    --border: rgba(255,255,255,0.12);
+    --purple-light: #26215C;
+  }
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg2);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ── Tipografia ── */
+h2 { font-size: 18px; font-weight: 500; flex: 1; }
+label { font-size: 13px; color: var(--text2); display: block; margin-bottom: 4px; }
+
+/* ── Inputs ── */
+input[type=text], input[type=number], textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+}
+textarea { resize: vertical; min-height: 80px; }
+
+/* ── Botões ── */
+.btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 0.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--bg2); }
+.btn-primary { background: var(--purple); color: #EEEDFE; border-color: var(--purple-dark); }
+.btn-primary:hover { background: var(--purple-dark); }
+.btn-success { background: #0F6E56; color: #E1F5EE; border-color: #085041; }
+.btn-success:hover { background: #085041; }
+
+.toggle-done-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 0.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text2);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.toggle-done-btn:hover { background: var(--bg2); }
+
+/* ── Layout geral ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.field { margin-bottom: 12px; }
+
+.section-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+/* ── Setup ── */
+.pts-input-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.pts-input-wrap { text-align: center; }
+
+.q-card {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 8px;
+}
+
+.media-area {
+  border: 0.5px dashed var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  background: var(--bg2);
+}
+
+/* ── Board page — ocupa a viewport inteira ── */
+.board-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 1rem 1.25rem;
+}
+
+/* ── Board grid — cresce para preencher o espaço disponível ── */
+.board-grid {
+  display: grid;
+  /* colunas já definidas via inline style no componente */
+  gap: clamp(4px, 0.6vw, 8px);  /* gap responsivo */
+  flex: 1;                        /* cresce verticalmente */
+  align-content: start;
+}
+
+.board-header {
+  background: var(--purple-dark);
+  color: #EEEDFE;
+  border-radius: 8px;
+  padding: clamp(8px, 1.2vw, 14px) 6px;
+  text-align: center;
+  font-weight: 500;
+  /* tamanho de fonte responsivo: menor em telas pequenas */
+  font-size: clamp(11px, 1.2vw, 14px);
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  word-break: break-word;
+}
+
+.board-cell {
+  background: var(--purple);
+  color: #EEEDFE;
+  border-radius: 8px;
+  padding: clamp(10px, 1.5vw, 18px) 4px;
+  text-align: center;
+  font-weight: 700;
+  /* número de pontos cresce com a tela */
+  font-size: clamp(16px, 2.5vw, 28px);
+  min-height: clamp(54px, 8vh, 90px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  user-select: none;
+}
+.board-cell:hover { background: var(--purple-dark); transform: scale(1.02); }
+.board-cell.done {
+  background: #333331;
+  color: transparent;  /* some o número sem mudar layout */
+  cursor: default;
+  transform: none;
+}
+
+/* ── Telas de pergunta/resposta ── */
+.qa-content { max-width: 760px; margin: 0 auto; }
+
+.text-display {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-size: clamp(16px, 2vw, 22px);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* ── Badges ── */
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: #E6F1FB;
+  color: #0C447C;
+  display: inline-block;
+}
+
+.pts-badge {
+  display: inline-block;
+  background: var(--purple);
+  color: #EEEDFE;
+  padding: 4px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ── Jogadores ── */
+.player-bar {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 0.5px solid var(--border);
+}
+
+.player-bar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Grade de cards de jogadores: mínimo 120px, máximo 4 por linha */
+.player-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.player-card {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+
+.player-card > button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.player-name-input {
+  width: 100% !important;
+  text-align: center;
+  border: none !important;
+  background: transparent !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  padding: 2px 4px !important;
+  color: var(--text) !important;
+}
+.player-name-input:focus {
+  outline: none;
+  border-bottom: 1px solid var(--purple) !important;
+}
+
+.player-score {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  color: var(--purple);
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.player-score-label {
+  font-size: 12px;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Atribuir pontos (AnswerScreen) ── */
+.award-points {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
