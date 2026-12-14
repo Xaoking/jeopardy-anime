@@ -30,8 +30,16 @@ export function readFileAsMedia(file) {
   return new Promise((resolve) => {
     const reader = new FileReader()
     reader.onload = (e) => {
+      let mediaType = 'audio'
+        
+        if (file.type.startsWith('image')){
+          mediaType = 'image'
+        } else if (file.type.startsWith('video')) {
+          mediaType = 'video'
+        }
+        
       resolve({
-        type: file.type.startsWith('image') ? 'image' : 'audio',
+        type: mediaType,
         data: e.target.result,
         name: file.name,
       })

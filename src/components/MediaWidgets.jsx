@@ -37,6 +37,12 @@ export function MediaList({ mediaList, onRemove }) {
               <audio controls src={m.data} style={{ width: '100%' }} />
             </div>
           )}
+          {m.type === 'video' && (
+            <div style={{ padding: '10px 12px' }}>
+              <p style={{ fontSize: 12, color: 'var(--text2)', marginBottom: 6 }}>{m.name}</p>
+              <video controls src={m.data} style={{ width: '100%', maxHeight: '420px', borderRadius: 4 }} />
+            </div>
+          )}
           {onRemove && (
             <button
               onClick={() => onRemove(i)}
@@ -69,7 +75,7 @@ export function MediaUpload({ onAdd }) {
   return (
     <label className="btn" style={{ cursor: 'pointer', fontSize: 12, marginTop: 8, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
       ↑ Adicionar imagem/áudio
-      <input type="file" accept="image/*,audio/*" style={{ display: 'none' }} onChange={handleChange} />
+      <input type="file" accept="image/*,audio/*,video/*" style={{ display: 'none' }} onChange={handleChange} />
     </label>
   )
 }
