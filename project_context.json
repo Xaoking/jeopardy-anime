@@ -1,0 +1,91 @@
+{
+  "project": {
+    "name": "jeopardy-anime",
+    "description": "Interactive Anime Jeopardy game board built with React 19 and Vite.",
+    "repository": "https://github.com/Xaoking/jeopardy-anime.git",
+    "author": "Xaoking <quimalbertoneto3@gmail.com>",
+    "stack": {
+      "framework": "React 19",
+      "build_tool": "Vite 8",
+      "styling": "Vanilla CSS with custom properties",
+      "linter": "ESLint 10",
+      "deployment": "GitHub Pages (gh-pages)"
+    },
+    "scripts": {
+      "dev": "vite",
+      "build": "vite build",
+      "lint": "eslint .",
+      "preview": "vite preview",
+      "deploy": "gh-pages -d dist"
+    }
+  },
+  "architecture": {
+    "entrypoint": "src/main.jsx",
+    "root_component": "src/App.jsx",
+    "components": {
+      "SetupScreen": {
+        "file": "src/components/SetupScreen.jsx",
+        "purpose": "Configures categories, questions, answers, points, and attachments."
+      },
+      "BoardScreen": {
+        "file": "src/components/BoardScreen.jsx",
+        "purpose": "Renders the 5-column point grid and current players with their scores."
+      },
+      "QuestionScreen": {
+        "file": "src/components/QAScreens.jsx",
+        "purpose": "Displays current question text and associated media (image/audio/video)."
+      },
+      "AnswerScreen": {
+        "file": "src/components/QAScreens.jsx",
+        "purpose": "Reveals correct answer and lets host allocate points to any player."
+      },
+      "MediaWidgets": {
+        "file": "src/components/MediaWidgets.jsx",
+        "purpose": "Uploads and previews images, audio, and video."
+      },
+      "Players": {
+        "file": "src/components/Players.jsx",
+        "purpose": "Player management drawer and scoreboard."
+      }
+    },
+    "state_management": {
+      "screens": [
+        "setup",
+        "board",
+        "question",
+        "answer"
+      ],
+      "state_structure": {
+        "title": "string",
+        "categories": [
+          {
+            "name": "string",
+            "questions": [
+              {
+                "points": "number",
+                "qText": "string",
+                "qMedia": "array of { type, data, name }",
+                "aText": "string",
+                "aMedia": "array of { type, data, name }"
+              }
+            ]
+          }
+        ],
+        "done": "2D boolean array [categoryIndex][rowIndex]"
+      },
+      "players_structure": "array of { name: string, score: number }"
+    }
+  },
+  "recent_updates": [
+    "Added video file support (video/*) in MediaWidgets and readFileAsMedia.",
+    "Configured base: \"/jeopardy-anime/\" in vite.config.js for GitHub Pages."
+  ],
+  "suggested_next_features": [
+    "Add localStorage persistence for saving game boards.",
+    "Add JSON Export and Import for custom board files.",
+    "Add countdown timer for question answering.",
+    "Add Daily Double betting mechanics.",
+    "Add sound effects for timer, correct answers, and buzzer."
+  ],
+  "ai_prompt_instruction": "Você é o assistente técnico especializado encarregado de continuar o desenvolvimento do projeto Jeopardy Anime. Utilize as informações deste JSON e do PROJECT_CONTEXT.md para criar novos componentes, refatorar regras de negócio ou adicionar funcionalidades mantendo a coerência arquitetural com React 19 e Vite."
+}
